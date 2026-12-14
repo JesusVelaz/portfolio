@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import profile from '../data/profile.js'
 import projects, { cardSlides, getProject } from '../data/projects.js'
 import experience from '../data/experience.js'
@@ -98,6 +99,32 @@ test('Agents Café follows Waiver Director and includes its seven-screen walkthr
     expect(screenshot.alt).toBeTruthy()
     expect(screenshot.caption).toBeTruthy()
     expect(cafe.gallerySections.some((section) => section.id === screenshot.group)).toBe(true)
+  })
+})
+
+test('ShadowBot follows Agents Café and explains how the bot works', () => {
+  expect(projects.map((p) => p.slug)[2]).toBe('shadowbot')
+
+  const bot = getProject('shadowbot')
+  expect(bot.liveUrl).toBe('https://jesusvelaz.github.io/yomilearn-showcase/')
+  // The bot's own repository is private, so the page must not link to it.
+  expect(bot.repoUrl).toBeUndefined()
+  expect(bot.thumb).toBe(bot.screenshots[0].src)
+  expect(bot.gallerySections.map((section) => section.id)).toEqual([
+    'opponent',
+    'thinking',
+    'learning',
+    'testing',
+  ])
+  expect(bot.screenshots).toHaveLength(7)
+  bot.screenshots.forEach((screenshot) => {
+    expect(existsSync(`public${screenshot.src}`)).toBe(true)
+    expect(screenshot.width).toBeGreaterThan(0)
+    expect(screenshot.height).toBeGreaterThan(0)
+    expect(screenshot.alt).toBeTruthy()
+    expect(screenshot.title).toBeTruthy()
+    expect(screenshot.caption).toBeTruthy()
+    expect(bot.gallerySections.some((section) => section.id === screenshot.group)).toBe(true)
   })
 })
 
