@@ -11,7 +11,6 @@ export default function App() {
   return (
     <>
       <Nav />
-      <ScrollManager />
       <main id="main">
         <Suspense fallback={null}>
           <Routes>
@@ -19,6 +18,9 @@ export default function App() {
             <Route path="/work/:slug" element={<ProjectPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          {/* Inside the boundary so it runs after a lazy page has rendered. Outside,
+              it looks for the hash target before the page exists and gives up. */}
+          <ScrollManager />
         </Suspense>
       </main>
     </>
