@@ -62,6 +62,29 @@ test('a case study lists its sections in the rail, each linking to that section'
   })
 })
 
+test('a section links to its live page only when it has one', async () => {
+  const { container, unmount } = renderAt('/work/shadowbot')
+  await screen.findByRole('heading', { level: 1, name: 'ShadowBot' })
+  const site = 'https://jesusvelaz.github.io/yomilearn-showcase/'
+  const links = [...container.querySelectorAll('section[id^="gallery-"] header a')]
+
+  expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
+    ['Meet the fighters ↗', site],
+    ['Watch its fights ↗', `${site}replays.html`],
+    ['Read the full explanation ↗', `${site}how-it-works.html`],
+    ['See every generation’s score ↗', `${site}progress.html`],
+  ])
+  links.forEach((a) => {
+    expect(a).toHaveAttribute('target', '_blank')
+    expect(a).toHaveAttribute('rel', 'noreferrer')
+  })
+  unmount()
+
+  const { container: other } = renderAt('/work/agents-cafe')
+  await screen.findByRole('heading', { level: 1, name: 'Agents Café' })
+  expect(other.querySelector('section[id^="gallery-"] header a')).toBeNull()
+})
+
 test('an unknown project slug renders the not-found page', async () => {
   renderAt('/work/not-a-real-project')
   expect(await screen.findByText(/lost in space/i)).toBeInTheDocument()

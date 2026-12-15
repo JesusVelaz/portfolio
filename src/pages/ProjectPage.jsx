@@ -92,6 +92,16 @@ export default function ProjectPage() {
                   {section.name}
                 </h2>
                 <p className={styles.sectionDescription}>{section.description}</p>
+                {section.link && (
+                  <a
+                    className={styles.sectionLink}
+                    href={section.link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {section.link.label} ↗
+                  </a>
+                )}
               </header>
 
               <div className={styles.shots}>
