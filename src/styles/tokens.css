@@ -49,7 +49,7 @@
 
   /* Whitespace is the only thing separating sections now, so it has to be
      unambiguous on its own. */
-  --section-gap: clamp(7rem, 14vh, 11rem);
+  --section-gap: clamp(4.5rem, 9vh, 7rem);
 
   --radius-card: 18px;
   --radius-pill: 999px;
@@ -57,7 +57,7 @@
 
 @media (max-width: 760px) {
   :root {
-    --section-gap: 4rem;
+    --section-gap: 3.25rem;
   }
 }
 

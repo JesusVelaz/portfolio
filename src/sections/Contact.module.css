@@ -1,5 +1,5 @@
 .section {
-  padding-block: clamp(9rem, 18vh, 13rem) clamp(4rem, 8vh, 7rem);
+  padding-block: clamp(6rem, 12vh, 9rem) clamp(4rem, 8vh, 7rem);
   scroll-margin-top: 110px;
   text-align: center;
 }

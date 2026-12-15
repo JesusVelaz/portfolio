@@ -1,9 +1,8 @@
 .section {
-  padding-block: clamp(72px, 10vh, 110px);
+  padding-block: var(--section-gap);
   scroll-margin-top: 110px;
 }
 
-.eyebrow,
 .storyLabel {
   font-family: var(--font-mono);
   font-size: 0.72rem;
@@ -13,13 +12,7 @@
   margin-bottom: 14px;
 }
 
-.heading {
-  font-size: clamp(2.3rem, 5vw, 4rem);
-  max-width: 12ch;
-}
-
 .aboutGrid {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   grid-template-areas:
@@ -27,19 +20,16 @@
     'portrait details';
   column-gap: clamp(48px, 7vw, 120px);
   row-gap: 18px;
-  max-width: 1480px;
-  margin-inline: auto;
   align-items: start;
-}
-
-.eyebrowBlock {
-  position: absolute;
-  left: 0;
-  top: -30px;
 }
 
 .titleBlock {
   grid-area: title;
+}
+
+/* The grid already spaces the title from what follows it. */
+.titleBlock h2 {
+  margin-bottom: 0;
 }
 
 .portraitBlock {
@@ -94,23 +84,13 @@
 }
 
 @media (max-width: 900px) {
-  .section {
-    padding-block: var(--section-gap);
-  }
-
   .aboutGrid {
     grid-template-columns: 1fr;
     grid-template-areas:
-      'eyebrow'
       'title'
       'portrait'
       'details';
     row-gap: 20px;
-  }
-
-  .eyebrowBlock {
-    position: static;
-    grid-area: eyebrow;
   }
 
   .portraitBlock {

@@ -1,172 +1,87 @@
-/* One panel holding the whole project: identity, then the screenshot, then
-   the CTA. The image sits in the content flow rather than in a
-   column beside it, so nothing has to stretch to match anything else. */
 .card {
   position: relative;
-  display: grid;
-  /* Paired cards stretch to the taller of the two; the slack goes above the
-     CTA so both buttons sit on the same line. */
-  height: 100%;
-  grid-template-rows: auto auto 1fr;
-  gap: clamp(22px, 2.4vw, 32px);
-  padding: clamp(24px, 2.4vw, 40px);
+}
+
+.shot {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
   border-radius: var(--radius-card);
   background: var(--card);
-  border: 1px solid var(--border);
-  transition:
-    transform 450ms var(--ease-out),
-    border-color 450ms var(--ease-out),
-    box-shadow 450ms var(--ease-out);
 }
 
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--border-strong);
-  box-shadow:
-    0 22px 60px var(--shadow-color),
-    0 0 0 1px var(--border);
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 700ms var(--ease-out);
 }
 
-.card:hover .media {
-  transform: scale(1.04);
-}
-
-.number {
+.meta {
+  margin-bottom: 9px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
   color: var(--muted-foreground);
-  margin-bottom: 14px;
-  display: block;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
 }
 
 .title {
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  margin-bottom: 10px;
+  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
 }
 
-.titleLink {
-  color: inherit;
-}
-
-/* Stretches the title link's hit area over the entire panel. The z-index is
-   load-bearing: the screenshot is a later sibling, so without it the image
-   paints above this overlay and clicking the screenshot does nothing. */
+/* Stretches the title link over the whole card. */
 .titleLink::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: 1;
-  border-radius: inherit;
+  border-radius: var(--radius-card);
 }
 
-.role {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-  margin-bottom: 16px;
+/* The ring follows the area that is clickable, not just the title's text. */
+.titleLink:focus-visible {
+  outline: none;
 }
 
-.tagline {
-  color: var(--muted-foreground);
-  max-width: 60ch;
+.titleLink:focus-visible::after {
+  outline: 2px solid var(--ring);
+  outline-offset: 8px;
 }
 
-.mediaWrap {
-  overflow: hidden;
-  border-radius: 14px;
+.arrow {
+  flex: none;
+  transition: transform 320ms var(--ease-out);
 }
 
-.media {
-  aspect-ratio: 21 / 9;
-  transform-origin: center top;
-  transition: transform 700ms var(--ease-out);
-}
-
-.media img {
-  object-position: center top;
-}
-
-.footer {
-  display: flex;
-  align-items: end;
-  justify-content: flex-start;
-}
-
-/* Half-width cards in the paired row. Only once the list is two columns; a
-   stacked compact card is as wide as the featured one and is sized like it. */
-@media (min-width: 980px) {
-  .compact {
-    padding: clamp(22px, 2vw, 32px);
-  }
-
-  .compact .title {
-    font-size: clamp(1.4rem, 2.1vw, 1.8rem);
-  }
-
-  .compact .tagline {
-    font-size: 0.95rem;
-  }
-
-  .compact .media {
-    aspect-ratio: 16 / 10;
-  }
-}
-
-/* Reads as a button rather than a caption, so it's obvious the card is
-   clickable. The whole panel is still the link (.titleLink::after); this is
-   the affordance that says so. */
-.cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--foreground);
-  white-space: nowrap;
-  padding: 9px 16px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  transition:
-    color 250ms var(--ease-out),
-    background-color 250ms var(--ease-out),
-    border-color 250ms var(--ease-out);
-}
-
-.ctaArrow {
-  display: inline-block;
-  transition: transform 250ms var(--ease-out);
-}
-
-/* Fill and invert on hover so the affordance is unmistakable, and nudge the
-   arrow to reinforce "this goes somewhere". */
-.card:hover .cta {
-  color: var(--background);
-  background-color: var(--foreground);
-  border-color: var(--foreground);
-}
-
-.card:hover .ctaArrow {
+.card:hover .arrow,
+.card:focus-within .arrow {
   transform: translateX(4px);
 }
 
-@media (max-width: 860px) {
-  .media {
-    aspect-ratio: 16 / 10;
-  }
+.card:hover .shot img {
+  transform: scale(1.025);
+}
+
+.summary {
+  max-width: 60ch;
+  color: var(--muted-foreground);
+  text-wrap: pretty;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card:hover {
-    transform: none;
-  }
-
-  .card:hover .media {
-    transform: none;
-  }
-
-  .card:hover .ctaArrow {
+  .card:hover .shot img,
+  .card:hover .arrow,
+  .card:focus-within .arrow {
     transform: none;
   }
 }

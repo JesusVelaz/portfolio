@@ -1,5 +1,5 @@
 .hero {
-  padding-block: 140px clamp(88px, 11vw, 150px);
+  padding-block: 140px clamp(72px, 8vw, 110px);
   content-visibility: visible;
 }
 

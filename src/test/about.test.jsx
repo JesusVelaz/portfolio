@@ -4,7 +4,7 @@ import profile from '../data/profile.js'
 
 test('renders the profile summary and every skill group with its items', () => {
   render(<About />)
-  expect(screen.getByRole('heading', { name: /how i approach the work/i })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: /about me/i })).toBeInTheDocument()
   expect(screen.getByText(profile.summary)).toBeInTheDocument()
   expect(screen.getByRole('img', { name: /jesus velazquez/i })).toHaveAttribute(
     'src',

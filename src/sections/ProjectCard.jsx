@@ -1,47 +1,44 @@
 import { Link } from 'react-router-dom'
-import { CardCarousel } from '../components/CardCarousel.jsx'
-import { cardSlides } from '../data/projects.js'
 import styles from './ProjectCard.module.css'
 
-export function ProjectCard({ project, index, featured = false }) {
-  const number = String(index + 1).padStart(2, '0')
-  const to = `/work/${project.slug}`
-
+export function ProjectCard({ project }) {
   return (
-    <article className={`${styles.card} ${featured ? '' : styles.compact}`}>
-      <div>
-        <span className={styles.number}>{number}</span>
-        {/* The card's only link, so it is named by the project rather than by
-            a CTA that reads identically on every card. Its ::after covers the
-            whole panel, which is what makes the card clickable. */}
-        <h3 className={styles.title}>
-          <Link to={to} className={styles.titleLink}>
-            {project.title}
-          </Link>
-        </h3>
-        <p className={styles.role}>
-          {project.role} · {project.year}
-        </p>
-        <p className={styles.tagline}>{project.tagline}</p>
-      </div>
-
-      <div className={styles.mediaWrap}>
-        <CardCarousel
-          slides={cardSlides(project)}
-          to={to}
-          title={project.title}
-          trackClassName={styles.media}
+    <article className={styles.card}>
+      {/* Decorative: the title link below names the project and covers the card. */}
+      <div className={styles.shot}>
+        <img
+          src={project.thumb}
+          alt=""
+          loading="lazy"
+          style={{ objectPosition: project.thumbPosition }}
         />
       </div>
 
-      <div className={styles.footer}>
-        <span className={styles.cta}>
-          Explore the project
-          <span className={styles.ctaArrow} aria-hidden="true">
-            →
-          </span>
-        </span>
+      <p className={styles.meta}>
+        {project.role} · {project.year}
+      </p>
+      <div className={styles.titleRow}>
+        {/* The card's only link. Its ::after covers the whole card, which is
+            what makes the screenshot and the text clickable too. */}
+        <h3 className={styles.title}>
+          <Link to={`/work/${project.slug}`} className={styles.titleLink}>
+            {project.title}
+          </Link>
+        </h3>
+        <svg
+          className={styles.arrow}
+          viewBox="0 0 24 24"
+          width="24"
+          height="24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          aria-hidden="true"
+        >
+          <path d="M4 12h16m-7-7 7 7-7 7" />
+        </svg>
       </div>
+      <p className={styles.summary}>{project.summary}</p>
     </article>
   )
 }

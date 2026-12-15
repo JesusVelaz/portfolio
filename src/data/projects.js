@@ -3,12 +3,13 @@ const projects = [
     slug: 'waiver-director',
     title: 'Waiver Director',
     tagline: 'Digital waiver management that captures every participant, not just the booker.',
+    summary:
+      'Digital waivers for activity businesses. Every participant signs, not just the person who booked, and the business can follow up with each of them by email.',
     role: 'Co-founder & Software Engineer',
     year: 'March 2026 — Present',
     stack: ['SvelteKit', 'Svelte', 'TypeScript', 'Convex', 'Resend'],
     liveUrl: 'https://www.waiverdirector.com/',
     thumb: '/projects/waiver-director/05-marketing-site.png',
-    thumbTitle: 'Marketing Site',
     gallerySections: [
       {
         id: 'overview',
@@ -102,6 +103,8 @@ const projects = [
     title: 'Agents Café',
     tagline:
       'A local control room for running Claude Code and Codex agents in a cozy pixel-art café.',
+    summary:
+      'An app for running Claude Code and Codex agents on your own computer. Each agent is a worker in a pixel-art café, so you can see at a glance who is busy, who needs you, and what just finished.',
     role: 'Solo project',
     year: 'September 2026 — Present',
     stack: ['Next.js', 'TypeScript', 'Fastify', 'Prisma', 'SQLite', 'Claude Agent SDK'],
@@ -201,6 +204,8 @@ const projects = [
     title: 'ShadowBot',
     tagline:
       'A self-learning AI opponent for the turn-based fighting game Your Only Move Is HUSTLE.',
+    summary:
+      'An AI opponent for the turn-based fighting game Your Only Move Is HUSTLE. It practices against copies of itself, and a new version only takes over after beating the current one.',
     role: 'Solo project',
     year: 'November 2026 — Present',
     stack: ['Python', 'NumPy', 'Rust', 'JavaScript'],
@@ -302,11 +307,15 @@ const projects = [
     slug: 'pokedex',
     title: 'PokeDex App',
     tagline: 'A Pokémon field companion for daily discovery, deep research, and team building.',
+    summary:
+      'A Pokédex covering 1,351 species, with search, type filters, a daily guessing game, and a team builder.',
     role: 'Solo project',
     year: '2023',
     stack: ['React', 'JavaScript', 'PokéAPI', 'CSS'],
     liveUrl: 'https://jesusvelaz.github.io/PokeDex-App/',
     thumb: '/projects/pokedex/01-trainer-field-desk.png',
+    // Wider than the card, so keep the logo side when it is cropped.
+    thumbPosition: 'left top',
     gallerySections: [
       {
         id: 'field-desk',
@@ -355,18 +364,6 @@ const projects = [
     ],
   },
 ]
-
-// The card carousel: the project's thumbnail first, then every gallery
-// screenshot in order. A thumbnail that is also a gallery shot appears once.
-export function cardSlides(project) {
-  const lead = project.screenshots.find((shot) => shot.src === project.thumb)
-  return [
-    { src: project.thumb, title: lead?.title ?? project.thumbTitle ?? project.title },
-    ...project.screenshots
-      .filter((shot) => shot.src !== project.thumb)
-      .map((shot) => ({ src: shot.src, title: shot.title })),
-  ]
-}
 
 export function getProject(slug) {
   return projects.find((p) => p.slug === slug)

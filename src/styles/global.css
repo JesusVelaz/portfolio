@@ -91,22 +91,21 @@ section {
   padding-inline: var(--gutter) calc(var(--gutter) + var(--rail-space));
 }
 
-/* A heading and its lede are reading copy, so they stay on the narrow measure
-   even though the section around them now runs to --page-wide. */
-.section-heading {
-  display: grid;
-  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
-  gap: clamp(24px, 6vw, 80px);
-  align-items: end;
-  max-width: var(--page-max);
-  margin-bottom: clamp(38px, 6vw, 70px);
+/* A section named plainly, with its number set small beside it. */
+.section-title {
+  display: flex;
+  gap: 16px;
+  margin-bottom: clamp(28px, 3vw, 40px);
+  font-size: clamp(2.3rem, 5vw, 4rem);
 }
 
-@media (max-width: 760px) {
-  .section-heading {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
+.section-title span {
+  padding-top: 0.5em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.055em;
+  color: var(--muted-foreground);
 }
 
 /* Sections are separated by whitespace alone — see --section-gap. There is no

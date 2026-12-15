@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import profile from '../data/profile.js'
-import projects, { cardSlides, getProject } from '../data/projects.js'
+import projects, { getProject } from '../data/projects.js'
 import experience from '../data/experience.js'
 
 test('profile has the fields the UI reads', () => {
@@ -21,6 +21,8 @@ test('every project has a unique slug and the required fields', () => {
     expect(p.slug).toMatch(/^[a-z0-9-]+$/)
     expect(p.title).toBeTruthy()
     expect(p.tagline).toBeTruthy()
+    expect(p.summary).toBeTruthy()
+    expect(existsSync(`public${p.thumb}`)).toBe(true)
     expect(Array.isArray(p.stack)).toBe(true)
     expect(p).toHaveProperty('liveUrl')
     expect(p.gallerySections.length).toBeGreaterThan(0)
@@ -128,20 +130,6 @@ test('ShadowBot follows Agents Café and explains how the bot works', () => {
   })
 })
 
-test('card slides lead with the thumbnail and never repeat a screenshot', () => {
-  projects.forEach((p) => {
-    const slides = cardSlides(p)
-    expect(slides[0].src).toBe(p.thumb)
-    expect(new Set(slides.map((s) => s.src)).size).toBe(slides.length)
-    slides.forEach((s) => expect(s.title).toBeTruthy())
-  })
-  // Waiver Director's thumbnail is not a gallery shot, so it adds a slide.
-  expect(cardSlides(getProject('waiver-director'))).toHaveLength(8)
-  expect(cardSlides(getProject('waiver-director'))[0].title).toBe('Marketing Site')
-  // Agents Café's thumbnail is its first gallery shot, so it does not.
-  expect(cardSlides(getProject('agents-cafe'))).toHaveLength(7)
-})
-
 test('PokeDex includes the complete three-screen product walkthrough', () => {
   const pokedex = getProject('pokedex')
 
@@ -175,8 +163,6 @@ test('experience is ordered most recent first and every role is complete', () =>
   experience.forEach((role) => {
     expect(role.company).toBeTruthy()
     expect(role.role).toBeTruthy()
-    expect(role.summary).toBeTruthy()
-    expect(role.metric).toBeTruthy()
-    expect(role.focus.length).toBeGreaterThan(0)
+    expect(role.details.length).toBeGreaterThan(0)
   })
 })

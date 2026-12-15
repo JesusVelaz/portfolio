@@ -35,7 +35,7 @@ test('no longer carries the What I bring block', () => {
 
 test('offers a visible cue that continues into the work section', () => {
   renderHero()
-  expect(screen.getByRole('link', { name: /scroll to selected work/i })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: /scroll to work and independent projects/i })).toHaveAttribute(
     'href',
     '/#work'
   )
