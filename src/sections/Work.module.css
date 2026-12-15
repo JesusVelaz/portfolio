@@ -3,51 +3,14 @@
   scroll-margin-top: 110px;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted-foreground);
-  margin-bottom: 14px;
-}
-
-.heading {
-  font-size: clamp(2.3rem, 5vw, 4rem);
-  max-width: 16ch;
-  margin-bottom: 16px;
-}
-
-.lede {
-  color: var(--muted-foreground);
-  max-width: 52ch;
-  margin-bottom: 56px;
-}
-
-/* Work sits in .container-wide (1760px), but the cards were then running the
-   full width while About's grid caps at 1480px — so the two sections did not
-   line up. Both the intro and the cards now share About's frame. */
-.intro,
-.list {
-  max-width: 1480px;
-  margin-inline: auto;
-}
-
 .list {
   display: grid;
-  /* The cards are tall and self-contained, so they need more separation than a
-     list gap — at 28px they read as one continuous block rather than two. */
-  gap: clamp(48px, 6vw, 88px);
+  gap: 48px;
 }
 
-/* Featured + pair: the lead project spans the row, the rest sit two across. */
-@media (min-width: 980px) {
+@media (min-width: 760px) {
   .list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(32px, 3vw, 44px);
-  }
-
-  .wide {
-    grid-column: 1 / -1;
+    gap: clamp(56px, 6vw, 80px) clamp(28px, 3vw, 44px);
   }
 }

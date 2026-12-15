@@ -29,7 +29,7 @@ export function Hero() {
             </a>
           </div>
 
-          <Link to="/#work" className={styles.scrollCue} aria-label="Scroll to selected work">
+          <Link to="/#work" className={styles.scrollCue} aria-label="Scroll to work and independent projects">
             <span className={styles.scrollArrow} aria-hidden="true">
               {/* An SVG rather than the ↓ character: a glyph's ink sits off-centre
                   in its em box, so centring the text box does not centre the arrow. */}

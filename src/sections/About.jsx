@@ -7,12 +7,11 @@ export function About() {
   return (
     <section id="about" className={`${styles.section} container-wide`}>
       <div className={styles.aboutGrid}>
-        <Reveal className={styles.eyebrowBlock}>
-          <p className={styles.eyebrow}>02 — About</p>
-        </Reveal>
-
         <Reveal className={styles.titleBlock}>
-          <h2 className={styles.heading}>How I approach the work.</h2>
+          <h2 className="section-title">
+            <span>02</span>
+            About me
+          </h2>
         </Reveal>
 
         <Reveal className={styles.portraitBlock}>
