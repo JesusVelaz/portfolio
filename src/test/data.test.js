@@ -108,7 +108,7 @@ test('ShadowBot follows Agents Café and explains how the bot works', () => {
   expect(projects.map((p) => p.slug)[2]).toBe('shadowbot')
 
   const bot = getProject('shadowbot')
-  expect(bot.liveUrl).toBe('https://jesusvelaz.github.io/yomilearn-showcase/')
+  expect(bot.liveUrl).toBe('https://jesusvelaz.github.io/ShadowBot-Showcase/')
   // The bot's own repository is private, so the page must not link to it.
   expect(bot.repoUrl).toBeUndefined()
   expect(bot.thumb).toBe(bot.screenshots[0].src)

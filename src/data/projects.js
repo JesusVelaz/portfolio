@@ -209,32 +209,32 @@ const projects = [
     role: 'Solo project',
     year: 'November 2026 — Present',
     stack: ['Python', 'NumPy', 'Rust', 'JavaScript'],
-    liveUrl: 'https://jesusvelaz.github.io/yomilearn-showcase/',
+    liveUrl: 'https://jesusvelaz.github.io/ShadowBot-Showcase/',
     thumb: '/projects/shadowbot/01-home.png',
     gallerySections: [
       {
         id: 'opponent',
         name: 'The opponent',
         description: 'In Your Only Move Is HUSTLE, both players choose a move in secret, then watch the two collide. ShadowBot plays all five fighters, and gets better by practicing against itself.',
-        link: { label: 'Meet the fighters', url: 'https://jesusvelaz.github.io/yomilearn-showcase/' },
+        link: { label: 'Meet the fighters', url: 'https://jesusvelaz.github.io/ShadowBot-Showcase/' },
       },
       {
         id: 'thinking',
         name: 'How it thinks',
         description: 'Each turn, ShadowBot simulates its possible moves against a range of replies. A neural network estimates the chance of winning from each position that follows. It then mixes its choices, because an opponent could learn to counter a bot that always picks the same move.',
-        link: { label: 'Watch its fights', url: 'https://jesusvelaz.github.io/yomilearn-showcase/replays.html' },
+        link: { label: 'Watch its fights', url: 'https://jesusvelaz.github.io/ShadowBot-Showcase/replays.html' },
       },
       {
         id: 'learning',
         name: 'How it learns',
         description: 'Training happens between matches, in generations. The bot plays thousands of practice fights, mostly against copies of itself, and the network learns which positions led to wins.',
-        link: { label: 'Read the full explanation', url: 'https://jesusvelaz.github.io/yomilearn-showcase/how-it-works.html' },
+        link: { label: 'Read the full explanation', url: 'https://jesusvelaz.github.io/ShadowBot-Showcase/how-it-works.html' },
       },
       {
         id: 'testing',
         name: 'How it is tested',
         description: 'A newly trained bot has to prove it is better. It plays the current champion in all 25 fighter matchups, from both sides, and needs a clear enough lead to become the next generation.',
-        link: { label: 'See every generation’s score', url: 'https://jesusvelaz.github.io/yomilearn-showcase/progress.html' },
+        link: { label: 'See every generation’s score', url: 'https://jesusvelaz.github.io/ShadowBot-Showcase/progress.html' },
       },
     ],
     screenshots: [
