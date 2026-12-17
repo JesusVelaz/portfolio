@@ -65,7 +65,7 @@ test('a case study lists its sections in the rail, each linking to that section'
 test('a section links to its live page only when it has one', async () => {
   const { container, unmount } = renderAt('/work/shadowbot')
   await screen.findByRole('heading', { level: 1, name: 'ShadowBot' })
-  const site = 'https://jesusvelaz.github.io/yomilearn-showcase/'
+  const site = 'https://jesusvelaz.github.io/ShadowBot-Showcase/'
   const links = [...container.querySelectorAll('section[id^="gallery-"] header a')]
 
   expect(links.map((a) => [a.textContent, a.getAttribute('href')])).toEqual([
